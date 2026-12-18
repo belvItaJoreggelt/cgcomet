@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CGComet bejelentkezés</title>
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+        html, body{
+            height: 100%;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        h2{
+            font-size: 1.8rem;
+            margin-bottom: 0.08rem;
+        }
+        #fo_Div{
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            background-image: url('login_wpaper.webp');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 0 2%;
+        }
+
+        #bej_Div{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(10px);
+            max-width: none;
+            width: 75%;
+            padding: 2rem;
+            border: solid 1px rgba(184, 76, 255);
+            border-radius: 15px;
+            box-shadow: 0 0 15px black, 0 0 55px wheat;/* VILAGOS ARNYEKKAL*/
+            box-shadow: 0 0 55px 55px black;
+            font-size: 1rem;
+            color: rgb(252, 248, 242);
+            gap: 2rem;
+        }
+        #udv_Div{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            border-bottom: solid 0.5px rgb(65, 62, 64);
+        }
+        #kerem_p{
+            font-size: 0.75rem;
+        }
+        #bej_Form{
+            display: flex;
+            flex-direction: column;      
+            gap: 0.75rem;      
+        }
+        
+        .mezok_Div{
+            display: flex;
+            flex-direction: column;    
+            align-items: flex-start;
+            gap: 0.2rem;       
+        }
+        .mezok_Div input{
+            margin-left: 0.5rem;
+            border-radius: 5px;
+            padding: 4px 0 2px 5px;
+            font-size: 0.75rem;            
+        }
+
+        #bttn_bej{
+            width: fit-content;
+            padding: 0.4rem 1rem;
+            align-self: center;
+            cursor: pointer;
+            background: linear-gradient(135deg, rgb(194, 63, 150) 0%, rgb(68, 3, 68) 100%);
+            color: white;
+            transition: padding 0.5s ease-out;
+            font-size: 0.55rem;
+        }
+        #bttn_bej:hover{
+            padding: 0.4rem 1.5rem;
+        }
+
+        .gradient_Text {
+            background: linear-gradient(135deg, white 0%, rgb(250, 162, 250) 20%, white 40%, rgb(250, 162, 250) 60%, white 80%, rgb(250, 162, 250)100%);
+            background: linear-gradient(135deg, white 0%, rgb(250, 193, 250) 20%, white 40%, rgb(250, 193, 250) 60%, white 80%, rgb(250, 193, 250)100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        @media (min-width: 575px) {
+            #bej_Div{
+                font-size: 1.4rem;
+            }
+            h2{
+                font-size: 2.5rem;
+                margin-bottom: 0.08rem;
+            }
+            #kerem_p{
+                font-size: 1rem;
+            }
+            .mezok_Div{
+                flex-direction: row;
+                align-items: center;
+                gap: 0;                    
+            }
+            .mezok_Div input{
+                font-size: 1rem;
+            }            
+            #bttn_bej{
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (min-width: 1000px) {
+            #fo_Div{
+                padding: none;
+            }
+            
+            #bej_Div{
+                width: none;
+                max-width: 550px;
+            }
+
+        }
+
+    </style>
+</head>
+<body>
+    <div id="fo_Div">
+
+        <div id="bej_Div">
+
+            <div id="udv_Div">
+                <h2 class="gradient_Text">Üdvözüljük</h2>
+                <p id="kerem_p" class="">kérem, jelentkezzen be</p>
+            </div>
+            <form id="bej_Form">
+                <div class="mezok_Div">
+                    <label id="fnev_lbl" class="gradient_Text">Felhasználónév</label>
+                    <input type="text" id="email_Inpt" autocomplete="username" placeholder="gfr@gmai.com" required>
+                </div>
+                <div class="mezok_Div">
+                    <label class="gradient_Text">Jelszó</label>
+                    <input type="password" id="psswrd_Inpt" autocomplete="current-password" placeholder="titkos123" required>
+                </div>
+                <button type="submit" id="bttn_bej">bejelentkezés</button>                
+            </form>
+            
+
+        </div>
+
+    </div>
+</body>
+<script type="module">
+        const bej_Form = document.getElementById('bej_Form');
+        const email_Inpt = document.getElementById('email_Inpt');
+        const psswrd_Inpt = document.getElementById('psswrd_Inpt');
+        const bttn_bej = document.getElementById('bttn_bej');
+
+        const fnev_lbl = document.getElementById('fnev_lbl');
+        console.log(getComputedStyle(fnev_lbl).fontSize);
+
+
+        import{createClient} from 'https://esm.sh/@supabase/supabase-js@2';
+
+        const SUPABASE_URL ='https://gpdfhoqefmilhaiojxyh.supabase.co';
+        const SUPABASE_PUB_K ='sb_publishable_M3jZFrwgINpfhuKlURl-Cw_xIflhDzY';
+        
+        const supabase = createClient(SUPABASE_URL, SUPABASE_PUB_K);
+
+
+        bej_Form.addEventListener('submit',async (event)=>{
+            event.preventDefault();
+            bttn_bej.textContent='ellenőrzés';
+            bttn_bej.disabled = true;
+
+            const email = email_Inpt.value.trim();
+            const password = psswrd_Inpt.value;
+
+            try{
+                const {data, error}= await supabase.auth.signInWithPassword({
+                    email: email,
+                    password: password
+                });
+
+                if(error){
+                    throw error;
+                }
+
+                const isAdmin = data.user?.app_metadata?.role ==='admin';
+                if(!isAdmin){
+                    await supabase.auth.signOut();
+                    throw new Error('Nem megfelelő a jogosultság');
+                }
+                window.location.href='./admin.html'
+            }
+            catch (error){
+                bttn_bej.textContent='bejelentkezés';
+                bttn_bej.disabled = false;
+                alert('Sikertelen bejeéentlezés!');
+            }
+        });
+    document.addEventListener('DOMContentLoaded',function(){
+        
+    });
+</script>
+</html>
