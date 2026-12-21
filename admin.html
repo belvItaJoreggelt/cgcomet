@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CG Comet admin</title>
 
+    
+
     <style>
         *{
             box-sizing: border-box;
@@ -51,11 +53,16 @@
         #menusor_Div{
             display: flex;
             flex-direction: row;
-            width: 100%;
-            gap: 2rem;
-            
-            
+            width: 100%;            
+            justify-content: space-between;            
         }
+
+        #menupontok_Div{
+            display: flex;
+            flex-direction: row;
+            gap: 2rem;
+        }
+
         .menupont{
             border: solid 1px rgba(184, 76, 255);
             border-radius: 12px;
@@ -68,15 +75,81 @@
             border-top: solid 1px purple;
             border-bottom: solid 1px purple;
         }
-        .menupont.activ{
+        .menupont.active{
             border: solid 1px purple;
             color: purple;
         }
 
+        .bttn{
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        #bttn_Mentes{
+            background: linear-gradient(135deg, rgb(194, 63, 150) 0%, rgb(68, 3, 68) 75%);
+            color: white;
+            transition: padding 0.5s ease-out;
+            font-size: 0.55rem;
+            font-size: 0.85rem;
+            border: none;
+            border-radius: 5px;
+            padding: 0.8rem 3rem;
+            font-size: 1.1rem;
+        }
+        #bttn_Mentes:hover{
+            padding-right: 4rem;
+            padding-left: 4rem;
+        }
+
+        #bttn_D_torles, #bttn_P_torles{
+            opacity: 0;
+            pointer-events: none;
+            width: fit-content;
+            border-radius: 5px;
+            border: solid 1px red;
+            color: red;            
+            align-self: center;
+            transition: opacity 0.7s ease-out;
+        }
+        #bttn_D_torles{            
+            padding: 0.5rem 2rem;
+            font-size: 0.8rem;            
+        }
+        #bttn_D_torles.elohiv{
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #bttn_P_torles{            
+            padding: 0.3rem 1.5rem;
+            font-size: 0.7rem;
+        }
+        #bttn_P_torles.elohiv{
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .bttn_Lila{
+            background: rgb(99, 5, 99);
+            color: white;            
+            border: solid 0.5px white;
+            width: fit-content;
+            padding: 0.4rem 1rem;
+            font-size: 0.85rem;
+            transition: box-shadow 0.2s ease-out;
+        }
+        .bttn_Lila:hover{
+            box-shadow: 0 0 10px 5px rgb(99, 5, 99);
+        }
+        .bttn_Lila.active{
+            box-shadow: 0 0 10px 5px rgb(99, 5, 99);
+        }
         #lenyeg_Div{
             height: 100%;
-            border: solid 0.5px purple;
             border-radius: 12px;
+            transition: border 1s ease-out;
+        }
+        #lenyeg_Div.active{
+            border: solid 0.5px purple;
         }
 
         .tartalom_Div{
@@ -92,29 +165,151 @@
             opacity: 1;
             max-height: none;
         }
-        #diakok_Div{
-            
+
+        .valaszto_Div{
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 2rem;
         }
+
+        select, option{
+            height: fit-content;
+            padding: 4px;
+            border-radius: 10px;
+            background: rgb(245, 226, 245);
+            cursor: pointer;
+        }
+        
+        #diak_Adatok_Div{            
+            display: flex;
+            flex-direction: column;
+            width: fit-content;
+            margin-left: 1rem;
+            gap: 1rem;
+        }        
+        #diakAlapadatok{
+            opacity: 0;
+            max-height: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            transition: opacity 1s ease-out;
+            margin-bottom: 1rem;
+        }
+        #diakAlapadatok.elohiv{
+            opacity: 1;
+            max-height: 300px;
+        }
+
+        #projektek_Div{
+            opacity: 0;
+            max-height: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            transition: opacity 1s ease-out;
+        }
+        #projektek_Div.elohiv{
+            opacity: 1;
+            max-height: 1000px;
+        }
+
+        #proValaszto_Div{
+            display: flex;
+            flex-direction: row;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        #form_Projekt{
+            opacity: 0;
+            max-height: 0;
+            display: flex;
+            flex-direction: column;
+            margin-left: 1rem;
+            transition: opacity 1s ease-out;
+            gap: 1rem;
+        }
+        #form_Projekt.elohiv{
+            opacity: 1;
+            max-height: 1000px;
+        }
+
+        .lbl_{
+            margin-right: 0.5rem;
+        }
+
+        
     </style>
 </head>
 <body>
     <div id="fo_Div">
         <div id="menusor_Div">
-            <div class="menupont" id="diakok_Mpont"><h3>Diákok</h3></div>
-            <div class="menupont" id="termekek_Mpont"><h3>Termékek</h3></div>
+            <div id="menupontok_Div">
+                <div class="menupont" id="diakok_Mpont"><h3>Diákjaink</h3></div>
+                <div class="menupont" id="termekek_Mpont"><h3>Termékek</h3></div>
+            </div>
+            <div id="menuGombok_Div">                
+                <button type="button" form="" id="bttn_Mentes" class="bttn">MENTÉS</button>
+            </div>
         </div>
         <div id="lenyeg_Div">
             <div id="diakok_Div" class="tartalom_Div">
-                <div id="diakValaszt_Div">
-                    <label class="gradient_Text">Diákok</label>
+                <div id="diakValaszt_Div" class="valaszto_Div">
+                    <h3 class="gradient_Text lbl_">Diákok</h3>
                     <select id="slct_diak">
-                        <option value="" selected hidden>kérem, válasszon</option>
-                        <option value="mate">Máté</option>
-                    </select>                
+                        <option value="" selected hidden>kiválasztás</option>
+                    </select>           
+                    <button type="button" id="bttn_ujDiak" class="bttn bttn_Lila">új felvétele</button>     
                 </div>
+                <div id="diak_Adatok_Div">
+                    <div id="diakAlapadatok">
+                        <div class="lbl_Mezo">
+                            <label class="gradient_Text">Név</label>
+                            <input id="d_Nev_Inpt" type="text" class="">
+                        </div>
+                        <div class="lbl_Mezo">
+                            <label class="gradient_Text">Instagram</label>
+                            <input id="d_Insta_Inpt" type="text" class="">
+                        </div>
+                        <button type="button" id="bttn_D_torles" class="bttn">TÖRLÉS</button>
+                    </div>
+                    <div id="projektek_Div">
+                        <div id="proValaszto_Div">
+                            <h4 class="gradient_Text">Projektek</h4>
+                            <select id="slct_projekt">
+                                <option value="" slected hidden>kiválasztás</option>
+                                <option value="mate">Máté</option>
+                            </select>
+                            <button type="button" id="bttn_ujProjekt" class="bttn bttn_Lila">új felvétele</button>
+                        </div>
+                        <form id="form_Projekt">
+                            <div class="lbl_Mezo">
+                                <label class="gradient_Text">Név</label>
+                                <input id="p_Nev_Inpt" type="text" class="">
+                            </div>
+                            <div class="lbl_Mezo">
+                                <label class="gradient_Text">Fájl</label>
+                                <input type="text" class="">
+                            </div>
+                            <div class="lbl_Mezo">
+                                <label class="gradient_Text">Megjelenités</label>
+                                <input type="text" class="">
+                            </div>
+                            <button type="button" id="bttn_P_torles" class="bttn">TÖRLÉS</button>
+                        </form>
+                    </div>
+                </div>
+                
+            </div>
+
+            <div id="termekek_Div" class="tartalom_Div">
+                <p style="color: white;">Még nincs megjelenithető termék</p>
             </div>
         </div>
     </div>
+    
 </body>
 <script type="module">
     import{createClient} from 'https://esm.sh/@supabase/supabase-js@2';
@@ -123,6 +318,8 @@
     const SUPABASE_PUB_K ='sb_publishable_M3jZFrwgINpfhuKlURl-Cw_xIflhDzY';
 
     const supabase=createClient(SUPABASE_URL,SUPABASE_PUB_K);
+
+    window.supabase= supabase;
 
     async function adminCheck() {
         try{
@@ -160,20 +357,185 @@
         const diakok_Mpont = document.getElementById('diakok_Mpont');
         const termekek_Mpont = document.getElementById('termekek_Mpont');
         const diakok_Div = document.getElementById('diakok_Div');
+        const termekek_Div = document.getElementById('termekek_Div');
+        const lenyeg_Div = document.getElementById('lenyeg_Div');
+
+        const bttn_ujDiak = document.getElementById('bttn_ujDiak');
+        const diakAlapadatok = document.getElementById('diakAlapadatok');
+
+        const projektek_Div = document.getElementById('projektek_Div');
+        const form_Projekt = document.getElementById('form_Projekt');
+
+        const slct_diak = document.getElementById('slct_diak');
+        const slct_projekt = document.getElementById('slct_projekt');
+        const bttn_ujProjekt = document.getElementById('bttn_ujProjekt');
+
+        const bttn_D_torles = document.getElementById('bttn_D_torles');
+        const bttn_P_torles = document.getElementById('bttn_P_torles');
+
+        const d_Nev_Inpt = document.getElementById('d_Nev_Inpt');
+        const d_Insta_Inpt = document.getElementById('d_Insta_Inpt');
+        const p_Nev_Inpt = document.getElementById('p_Nev_Inpt');
+
+        const bttn_Mentes = document.getElementById('bttn_Mentes');
+        const supabase = window.supabase;
+
+
+
+        diakLst_Toltes();
+
 
         diakok_Mpont.addEventListener('click',function(){
-            diakok_Mpont.classList.add('activ');
-            termekek_Mpont.classList.remove('activ');
+            lenyeg_Div.classList.add('active');
 
+            diakok_Mpont.classList.add('active');
+            termekek_Mpont.classList.remove('active');
+
+            termekek_Div.classList.remove('elohiv');
             diakok_Div.classList.add('elohiv');
         });
 
         termekek_Mpont.addEventListener('click',function(){
-            termekek_Mpont.classList.add('activ');
-            diakok_Mpont.classList.remove('activ');
+            lenyeg_Div.classList.add('active');
+
+            termekek_Mpont.classList.add('active');
+            diakok_Mpont.classList.remove('active');
 
             diakok_Div.classList.remove('elohiv');
+            termekek_Div.classList.add('elohiv');
         });
+
+        bttn_ujDiak.addEventListener('click',function(){
+            diakAlapadatok.classList.add('elohiv');
+            projektek_Div.classList.remove('elohiv');
+
+            bttn_D_torles.classList.remove('elohiv');
+            bttn_ujDiak.classList.add('active');
+            bttn_ujProjekt.classList.remove('active');
+            slct_diak.value = '';
+            d_Nev_Inpt.value= '';
+            d_Insta_Inpt.value= '';
+            p_Nev_Inpt.value= '';
+        });
+
+        slct_diak.addEventListener('change',async function(){
+            if(slct_diak.value !== ''){
+                diakAlapadatok.classList.add('elohiv');
+                bttn_D_torles.classList.add('elohiv');
+                projektek_Div.classList.add('elohiv');
+
+                bttn_ujDiak.classList.remove('active');
+                bttn_ujProjekt.classList.remove('active');
+
+                const {data, error} = await supabase
+                    .from('diak')
+                    .select('diak_nev, diak_insta')
+                    .eq('diak_id', slct_diak.value)
+                    .single();
+                
+                if(error){
+                    console.error('Diákadatok lekérési hiba:', error);
+                    alert('Nem sikerült betölteni a diák adatait!');
+                    return;
+                }
+                d_Nev_Inpt.value = data.diak_nev;
+                d_Insta_Inpt.value = data.diak_insta;
+            }
+            else {
+                d_Nev_Inpt.value = '';
+                d_Insta_Inpt.value = '';
+            }
+
+            slct_diak.blur();
+        });
+
+        slct_projekt.addEventListener('change',function(){
+            if(slct_projekt.value !== ''){
+                form_Projekt.classList.add('elohiv');
+                bttn_P_torles.classList.add('elohiv');
+
+                bttn_ujDiak.classList.remove('active');
+                bttn_ujProjekt.classList.remove('active');
+            }
+            slct_projekt.blur();
+        });
+
+        bttn_ujProjekt.addEventListener('click',function(){
+            form_Projekt.classList.add('elohiv');
+
+            bttn_ujDiak.classList.remove('active');
+            bttn_ujProjekt.classList.add('active');
+            bttn_P_torles.classList.remove('elohiv');
+            slct_projekt.value = '';
+            p_Nev_Inpt.value= '';
+        });
+
+        bttn_Mentes.addEventListener('click',async function(){
+            const d_Nev = d_Nev_Inpt.value.trim();
+            const d_Insta = d_Insta_Inpt.value.trim();
+
+            bttn_Mentes.disabled = true;
+
+            if(d_Nev ===''){
+                alert('Kötelező a diák nevének a megadása!');
+                bttn_Mentes.disabled = false;
+                return;
+            }
+            if(d_Insta ===''){
+                alert('Kötelező a diák instagramjának a megadása!');
+                bttn_Mentes.disabled = false;
+                return;
+            }
+
+            const {data,error}= await supabase
+                .from('diak')
+                .insert({
+                    diak_nev: d_Nev,
+                    diak_insta: d_Insta
+                })
+                .select()
+                .single();
+
+            if(error){
+                alert('Hiba történt a mentés során: ' + error.message);
+                bttn_Mentes.disabled = false;
+                return;
+            }
+
+            const ujOption = document.createElement('option');
+            ujOption.value = data.diak_id;
+            ujOption.textContent = data.diak_nev;
+            slct_diak.appendChild(ujOption);
+            slct_diak.value = data.diak_id;
+
+            alert('A diák sikeresen mentve!');
+
+            bttn_D_torles.classList.add('elohiv');
+            projektek_Div.classList.add('elohiv');
+            bttn_Mentes.disabled = false;
+        });
+
+        async function diakLst_Toltes() {
+            const {data,error} = await supabase
+                .from('diak')
+                .select('diak_id, diak_nev, diak_insta')
+                .order('diak_nev', {ascending:true});
+
+            if(error){
+                console.error('Diaklista lekérési hiba: ', error);
+                alert('Nem sikerült betölteni a diákokat!');
+                return;
+            }
+
+            slct_diak.innerHTML='<option value="" selected hidden>kiválasztás</option>';
+
+            data.forEach(diak=>{
+                const option = document.createElement('option');
+                option.value = diak.diak_id;
+                option.textContent = diak.diak_nev;
+                slct_diak.appendChild(option);
+            });
+        };
     });
 </script>
 </html>
