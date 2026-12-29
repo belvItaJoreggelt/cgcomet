@@ -19,14 +19,14 @@
 
         body{
             display: none;
-
-            padding: 5%;
+            padding: 2%;
             height: 100vh;
             width: 100%;
             background-image: url('admin_wallPaper.webp');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
+            overflow: hidden;    
         }
 
         .gradient_Text {
@@ -36,7 +36,14 @@
             background-clip: text;
             color: transparent;
         }
-        
+        h3{
+            font-size: 0.97rem;
+        }
+        h4{
+            margin-top: 0.4rem;
+            margin-bottom: 0.4rem;
+        }
+
         #fo_Div{
             display: flex;
             flex-direction: column;
@@ -46,8 +53,9 @@
             backdrop-filter: blur(15px);
             /*border: solid 1px rgba(184, 76, 255);*/
             box-shadow: 0 0 55px 55px black;    
-            padding: 2rem 3rem;
-            gap: 3rem;        
+            padding: 0.5rem 1rem;
+            gap: 1.5rem;    
+            
         }
 
         #menusor_Div{
@@ -60,14 +68,14 @@
         #menupontok_Div{
             display: flex;
             flex-direction: row;
-            gap: 2rem;
+            gap: 0.5rem;
         }
 
         .menupont{
             border: solid 1px rgba(184, 76, 255);
             border-radius: 12px;
             color: rgba(184, 76, 255);
-            padding: 0.2rem 2rem;
+            padding: 0.1rem 1.2rem;
             cursor: pointer;
         }
         .menupont:hover{
@@ -89,27 +97,30 @@
             background: linear-gradient(135deg, rgb(194, 63, 150) 0%, rgb(68, 3, 68) 75%);
             color: white;
             transition: padding 0.5s ease-out;
-            font-size: 0.55rem;
-            font-size: 0.85rem;
             border: none;
             border-radius: 5px;
-            padding: 0.8rem 3rem;
-            font-size: 1.1rem;
+            padding: 0.55rem 1.5rem;
+            font-size: 0.75rem;
         }
         #bttn_Mentes:hover{
-            padding-right: 4rem;
-            padding-left: 4rem;
+            padding-right: 2rem;
+            padding-left: 2rem;
         }
 
         #bttn_D_torles, #bttn_P_torles{
             opacity: 0;
             pointer-events: none;
             width: fit-content;
-            border-radius: 5px;
-            border: solid 1px red;
-            color: red;            
+            border-radius: 5px;           
             align-self: center;
             transition: opacity 0.7s ease-out;
+            background: linear-gradient(135deg, #8b0000, #d62828);
+            color: white;
+            border: 1px solid #ff4d4d;
+        }
+        #bttn_D_torles:hover, #bttn_P_torles:hover {
+            background: linear-gradient(135deg, #b30000, #ff3333);
+            box-shadow: 0 6px 18px rgba(255, 0, 0, 0.4);
         }
         #bttn_D_torles{            
             padding: 0.5rem 2rem;
@@ -119,6 +130,7 @@
             opacity: 1;
             pointer-events: auto;
         }
+        
         #bttn_P_torles{            
             padding: 0.3rem 1.5rem;
             font-size: 0.7rem;
@@ -134,7 +146,7 @@
             border: solid 0.5px white;
             width: fit-content;
             padding: 0.4rem 1rem;
-            font-size: 0.85rem;
+            font-size: 0.7rem;
             transition: box-shadow 0.2s ease-out;
         }
         .bttn_Lila:hover{
@@ -147,6 +159,8 @@
             height: 100%;
             border-radius: 12px;
             transition: border 1s ease-out;
+            overflow: auto;
+            
         }
         #lenyeg_Div.active{
             border: solid 0.5px purple;
@@ -159,12 +173,12 @@
             padding: 2rem;
             opacity: 0;
             max-height: 0;
-            transition: opacity 1s ease-out;
+            transition: opacity 1s ease-out, max-height 1s ease-out;
         }
         .tartalom_Div.elohiv{
             opacity: 1;
             max-height: none;
-        }
+        }        
 
         .valaszto_Div{
             display: flex;
@@ -181,34 +195,79 @@
             cursor: pointer;
         }
         
-        #diak_Adatok_Div{            
+        .lbl_Mezo{
+            display: flex;
+            flex-direction: row;
+            gap: 0.5rem;            
+        }
+
+        #diak_Adatok_Div{   
+            opacity: 0;
+            max-height: 0;         
             display: flex;
             flex-direction: column;
             width: fit-content;
             margin-left: 1rem;
             gap: 1rem;
-        }        
-        #diakAlapadatok{
+        }  
+        #diak_Adatok_Div.elohiv{
+            opacity: 1;
+            max-height: 500px;
+        }
+        
+
+        #diakAlapadatok{            
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            transition: opacity 1s ease-out;
+            
+            
+        }
+        
+
+        .foCim_Div{
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            height: auto;            
+            gap: 0.7rem;
+            
+            cursor: pointer;
+            
+        }
+        .Lszoveg{            
+            background: linear-gradient(135deg, rgb(131, 10, 131) 0%, rgb(155, 17, 155) 25%, rgb(131, 10, 131) 50%);
+            background-clip: text;
+            color: transparent;
+            -webkit-background-clip: text;            
+        }
+
+        .adatok_Div{
             opacity: 0;
             max-height: 0;
             display: flex;
             flex-direction: column;
             gap: 1rem;
+            pointer-events: none;
+            margin-left: 1.5rem;
             transition: opacity 1s ease-out;
-            margin-bottom: 1rem;
+            z-index: 1;
         }
-        #diakAlapadatok.elohiv{
+        .adatok_Div.elohiv{
             opacity: 1;
-            max-height: 300px;
+            pointer-events: auto;
+            max-height: 500px;
+            z-index: 10;
         }
 
         #projektek_Div{
+            
             opacity: 0;
             max-height: 0;
             display: flex;
             flex-direction: column;
-            gap: 1rem;
-            transition: opacity 1s ease-out;
+            gap: 1rem;            
         }
         #projektek_Div.elohiv{
             opacity: 1;
@@ -227,7 +286,7 @@
             max-height: 0;
             display: flex;
             flex-direction: column;
-            margin-left: 1rem;
+            
             transition: opacity 1s ease-out;
             gap: 1rem;
         }
@@ -240,7 +299,98 @@
             margin-right: 0.5rem;
         }
 
-        
+        .tooltip {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .tooltiptext {
+            visibility: hidden;
+            opacity: 0;
+            position: absolute;
+            bottom: 120%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: black;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            white-space: nowrap;
+            transition: opacity 0.3s;
+        }
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        #megjelenito {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            max-width: 400px;
+            overflow: hidden;
+            border-radius: 12px;
+            padding: 0.5rem;
+            border: solid 1px rgb(179, 137, 175);
+        }
+
+        #megjelenito img, #megjelenito video{
+            object-fit: cover;
+            height: auto;
+            max-height: 200px;
+            
+            
+        }
+
+        @media (min-width: 1000px){
+            body{
+                padding: 5%;    
+            }
+            h3{
+                font-size: 1.17rem;
+            }
+            h4{
+                margin-top: 0.5rem;
+                margin-bottom: 0.5rem;
+            }
+            #menusor_Div{
+                justify-content: space-between;
+            }
+            #menupontok_Div{
+                gap: 2rem;
+            }
+
+            .menupont{
+                padding: 0.2rem 2rem;
+            }
+            #bttn_Mentes{                
+                padding: 0.8rem 3rem;
+                font-size: 1.1rem;
+            }
+            #bttn_Mentes:hover{
+                padding-right: 4rem;
+                padding-left: 4rem;
+            }   
+            #fo_Div{                
+                padding: 2rem 3rem;
+                gap: 3rem;    
+                
+            }         
+            #bttn_D_torles{            
+                padding: 0.5rem 2rem;
+                font-size: 0.8rem;            
+            }            
+            #bttn_P_torles{            
+                padding: 0.3rem 1.5rem;
+                font-size: 0.7rem;
+            }            
+            .bttn_Lila{
+                padding: 0.4rem 1rem;
+                font-size: 0.85rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -265,40 +415,62 @@
                 </div>
                 <div id="diak_Adatok_Div">
                     <div id="diakAlapadatok">
-                        <div class="lbl_Mezo">
-                            <label class="gradient_Text">Név</label>
-                            <input id="d_Nev_Inpt" type="text" class="">
+                        <div id="alapA_Fcim_Div" class="foCim_Div">
+                            <h4 class="Lszoveg">Alapadatok</h4>
+                            <span class="nyil Lszoveg">➤</span>
                         </div>
-                        <div class="lbl_Mezo">
-                            <label class="gradient_Text">Instagram</label>
-                            <input id="d_Insta_Inpt" type="text" class="">
-                        </div>
-                        <button type="button" id="bttn_D_torles" class="bttn">TÖRLÉS</button>
-                    </div>
-                    <div id="projektek_Div">
-                        <div id="proValaszto_Div">
-                            <h4 class="gradient_Text">Projektek</h4>
-                            <select id="slct_projekt">
-                                <option value="" slected hidden>kiválasztás</option>
-                                <option value="mate">Máté</option>
-                            </select>
-                            <button type="button" id="bttn_ujProjekt" class="bttn bttn_Lila">új felvétele</button>
-                        </div>
-                        <form id="form_Projekt">
+                        <div id="alapadatok_Mezok_Div" class="adatok_Div">
                             <div class="lbl_Mezo">
                                 <label class="gradient_Text">Név</label>
-                                <input id="p_Nev_Inpt" type="text" class="">
+                                <input id="d_Nev_Inpt" type="text" class="">
                             </div>
                             <div class="lbl_Mezo">
-                                <label class="gradient_Text">Fájl</label>
-                                <input type="text" class="">
+                                <label class="gradient_Text">Instagram</label>
+                                <input id="d_Insta_Inpt" type="text" class="">
                             </div>
-                            <div class="lbl_Mezo">
-                                <label class="gradient_Text">Megjelenités</label>
-                                <input type="text" class="">
+                            <div class="tooltip">
+                                <button type="button" id="bttn_D_torles" class="bttn">TÖRLÉS</button>
+                                <span class="tooltiptext">diák törlése</span>
                             </div>
-                            <button type="button" id="bttn_P_torles" class="bttn">TÖRLÉS</button>
-                        </form>
+                        </div>
+                        
+                    </div>
+                    <div id="projektek_Div">
+                        <div id="pA_Fcim_Div" class="foCim_Div">
+                            <h4 class="Lszoveg">Projektek</h4>
+                            <span class="nyil Lszoveg">➤</span>
+                        </div>
+                        <div id="projektek_Mezok_Div" class="adatok_Div">
+                            <div id="proValaszto_Div">                                
+                                <select id="slct_projekt">
+                                    <option value="" selected hidden>kiválasztás</option>
+                                </select>
+                                <button type="button" id="bttn_ujProjekt" class="bttn bttn_Lila">új felvétele</button>
+                            </div>
+                            <form id="form_Projekt">
+                                <div class="lbl_Mezo">
+                                    <label class="gradient_Text">Név</label>
+                                    <input id="p_Nev_Inpt" type="text" class="">
+                                </div>
+                                <div class="lbl_Mezo">
+                                    <label class="gradient_Text">Fájl</label>
+                                    <input type="file" accept="image/*,video/*" id="p_Fajl_Inpt">
+                                </div>
+                                <div class="lbl_Mezo">
+                                    <label class="gradient_Text">Megjelenités</label>
+                                    <div id="megjelenito"></div>
+                                </div>
+                                <div class="lbl_Mezo">
+                                    <label class="gradient_Text">Projekt törlése</label>
+                                    <div class="tooltip">
+                                        <button type="button" id="bttn_P_torles" class="bttn">TÖRLÉS</button>
+                                        <span class="tooltiptext">projekt törlése</span>
+                                    </div>
+                                </div>                              
+                                
+                            </form>
+                        </div>
+                        
                     </div>
                 </div>
                 
@@ -314,8 +486,8 @@
 <script type="module">
     import{createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 
-    const SUPABASE_URL ='https://gpdfhoqefmilhaiojxyh.supabase.co';
-    const SUPABASE_PUB_K ='sb_publishable_M3jZFrwgINpfhuKlURl-Cw_xIflhDzY';
+    const SUPABASE_URL ='https://wnoewjscpldlsjaepmzz.supabase.co';
+    const SUPABASE_PUB_K ='sb_publishable_8YlgzKWCa5YV_AdAzUD4Kg_AcXSZjo8';
 
     const supabase=createClient(SUPABASE_URL,SUPABASE_PUB_K);
 
@@ -358,10 +530,19 @@
         const termekek_Mpont = document.getElementById('termekek_Mpont');
         const diakok_Div = document.getElementById('diakok_Div');
         const termekek_Div = document.getElementById('termekek_Div');
-        const lenyeg_Div = document.getElementById('lenyeg_Div');
+        const lenyeg_Div = document.getElementById('lenyeg_Div');        
 
         const bttn_ujDiak = document.getElementById('bttn_ujDiak');
         const diakAlapadatok = document.getElementById('diakAlapadatok');
+
+        const diak_Adatok_Div = document.getElementById('diak_Adatok_Div');
+        const alapA_Fcim_Div = document.getElementById('alapA_Fcim_Div');
+        const alapadatok_Mezok_Div = document.getElementById('alapadatok_Mezok_Div');
+        const pA_Fcim_Div = document.getElementById('pA_Fcim_Div');
+        const projektek_Mezok_Div = document.getElementById('projektek_Mezok_Div');
+
+        const a_nyil = alapA_Fcim_Div.querySelector('.nyil');
+        const p_nyil = pA_Fcim_Div.querySelector('.nyil');
 
         const projektek_Div = document.getElementById('projektek_Div');
         const form_Projekt = document.getElementById('form_Projekt');
@@ -376,7 +557,9 @@
         const d_Nev_Inpt = document.getElementById('d_Nev_Inpt');
         const d_Insta_Inpt = document.getElementById('d_Insta_Inpt');
         const p_Nev_Inpt = document.getElementById('p_Nev_Inpt');
-
+        const p_Fajl_Inpt = document.getElementById('p_Fajl_Inpt');
+        const megjelenito = document.getElementById('megjelenito');
+        
         const bttn_Mentes = document.getElementById('bttn_Mentes');
         const supabase = window.supabase;
 
@@ -385,6 +568,8 @@
         diakLst_Toltes();
 
 
+
+        // Menupontok
         diakok_Mpont.addEventListener('click',function(){
             lenyeg_Div.classList.add('active');
 
@@ -405,41 +590,129 @@
             termekek_Div.classList.add('elohiv');
         });
 
-        bttn_ujDiak.addEventListener('click',function(){
-            diakAlapadatok.classList.add('elohiv');
-            projektek_Div.classList.remove('elohiv');
+        // _F_  Mezok reset
+        function DiakAdatok_Rest(){
+            d_Nev_Inpt.value = '';
+            d_Insta_Inpt.value = '';
 
+            //slct_diak.value = '';
+            bttn_ujDiak.classList.remove('active');
             bttn_D_torles.classList.remove('elohiv');
-            bttn_ujDiak.classList.add('active');
+        };
+        function ProjektAdtk_Rest(){
+            p_Nev_Inpt.value = '';
+
+            //slct_projekt.value = '';
             bttn_ujProjekt.classList.remove('active');
+            bttn_P_torles.classList.remove('elohiv');
+        };
+        // _F_  Bttn kezelesek
+        function Bttn_Tiltas(){
+            bttn_Mentes.disabled = true;
+
+            bttn_D_torles.disabled = true;
+            bttn_P_torles.disabled = true;
+
+            bttn_ujDiak.disabled = true;
+            bttn_ujProjekt.disabled = true;
+        }
+        function Bttn_Feloldas(){
+            bttn_Mentes.disabled = false;
+
+            bttn_D_torles.disabled = false;
+            bttn_P_torles.disabled = false;
+
+            bttn_ujDiak.disabled = false;
+            bttn_ujProjekt.disabled = false;
+        }
+
+        // _F_ Mezok elrejtese elohivasa
+        function Alapadatok_Elrejt(){
+            alapadatok_Mezok_Div.classList.remove('elohiv');
+            a_nyil.style.transform='rotate(0deg)';
+            bttn_D_torles.disabled = true;
+        };
+        function Alapadatok_Elohiv(){
+            alapadatok_Mezok_Div.classList.add('elohiv');
+            a_nyil.style.transform='rotate(90deg)';
+            bttn_D_torles.disabled = false;
+        };
+        function ProAdatok_Elrejt(){
+            projektek_Mezok_Div.classList.remove('elohiv');
+            p_nyil.style.transform='rotate(0deg)';
+        };
+        function ProAdatok_Elohiv(){
+            projektek_Mezok_Div.classList.add('elohiv');
+            p_nyil.style.transform='rotate(90deg)';
+        };
+
+        alapA_Fcim_Div.addEventListener('click',function(){           
+            
+            if(alapadatok_Mezok_Div.classList.contains('elohiv')){
+                Alapadatok_Elrejt();
+            }
+            else{
+                ProAdatok_Elrejt();
+                Alapadatok_Elohiv();
+            }
+        })
+        pA_Fcim_Div.addEventListener('click',function(){            
+            if(projektek_Mezok_Div.classList.contains('elohiv')){
+                ProAdatok_Elrejt();                
+            }
+            else{
+                Alapadatok_Elrejt();
+                ProAdatok_Elohiv();
+            }
+        })
+
+        
+        bttn_ujDiak.addEventListener('click',function(){
+            DiakAdatok_Rest();
             slct_diak.value = '';
-            d_Nev_Inpt.value= '';
-            d_Insta_Inpt.value= '';
-            p_Nev_Inpt.value= '';
+            diak_Adatok_Div.classList.add('elohiv');
+            Alapadatok_Elohiv();
+
+            bttn_ujDiak.classList.add('active');  
+
+            ProjektAdtk_Rest();
+            projektek_Div.classList.remove('elohiv');
+            ProAdatok_Elrejt();          
         });
 
         slct_diak.addEventListener('change',async function(){
-            if(slct_diak.value !== ''){
-                diakAlapadatok.classList.add('elohiv');
+            if(slct_diak.value !== ''){                
+                diak_Adatok_Div.classList.add('elohiv');
+                DiakAdatok_Rest();
+                Alapadatok_Elohiv();                
                 bttn_D_torles.classList.add('elohiv');
+
+                ProjektAdtk_Rest();
                 projektek_Div.classList.add('elohiv');
-
-                bttn_ujDiak.classList.remove('active');
-                bttn_ujProjekt.classList.remove('active');
-
-                const {data, error} = await supabase
-                    .from('diak')
-                    .select('diak_nev, diak_insta')
-                    .eq('diak_id', slct_diak.value)
-                    .single();
-                
-                if(error){
-                    console.error('Diákadatok lekérési hiba:', error);
-                    alert('Nem sikerült betölteni a diák adatait!');
-                    return;
+                form_Projekt.classList.remove('elohiv');
+                Bttn_Tiltas();
+                try{
+                    /*const {data, error} = await supabase
+                        .from('diak')
+                        .select('diak_nev, diak_insta')
+                        .eq('diak_id', slct_diak.value)
+                        .single();
+                    
+                    if(error){
+                        throw error
+                    }*/                    
+                    const diak_Opt = slct_diak.selectedOptions[0];
+                    
+                    d_Nev_Inpt.value = diak_Opt.dataset.nev;
+                    d_Insta_Inpt.value = diak_Opt.dataset.insta ?? '';
+                    await pro_Lst_Toltes(diak_Opt.value);
                 }
-                d_Nev_Inpt.value = data.diak_nev;
-                d_Insta_Inpt.value = data.diak_insta;
+                catch (error){
+                    alert('Nem sikerült betölteni a diák adatait!');
+                }
+                finally{
+                    Bttn_Feloldas();
+                }
             }
             else {
                 d_Nev_Inpt.value = '';
@@ -451,90 +724,609 @@
 
         slct_projekt.addEventListener('change',function(){
             if(slct_projekt.value !== ''){
+                ProjektAdtk_Rest();
                 form_Projekt.classList.add('elohiv');
                 bttn_P_torles.classList.add('elohiv');
 
-                bttn_ujDiak.classList.remove('active');
-                bttn_ujProjekt.classList.remove('active');
+                p_Nev_Inpt.value = slct_projekt.selectedOptions[0].dataset.nev;
+                const f_Utvonal = slct_projekt.selectedOptions[0].dataset.fajl;
+                Media_Betoltese(f_Utvonal);
             }
             slct_projekt.blur();
         });
 
         bttn_ujProjekt.addEventListener('click',function(){
-            form_Projekt.classList.add('elohiv');
+            
+            ProjektAdtk_Rest();
 
-            bttn_ujDiak.classList.remove('active');
             bttn_ujProjekt.classList.add('active');
-            bttn_P_torles.classList.remove('elohiv');
             slct_projekt.value = '';
-            p_Nev_Inpt.value= '';
+            form_Projekt.classList.add('elohiv');            
         });
 
+        
         bttn_Mentes.addEventListener('click',async function(){
+
+            if (bttn_Mentes.disabled) return;
+
+            if(alapadatok_Mezok_Div.classList.contains('elohiv')){
+                if(bttn_ujDiak.classList.contains('active')){
+                    await UjDiak_Mentese();
+                }
+                else{
+                    await MeglevDiak_Mentese();
+                }
+            }
+            else if(projektek_Mezok_Div.classList.contains('elohiv')){
+                if(bttn_ujProjekt.classList.contains('active')){
+                    await Uj_Pro_Mentese();
+                }
+                else{
+                    await M_Pro_Mentese(slct_projekt.value);
+                }
+            }            
+            else {
+                if(slct_diak.value === ''){
+                    alert('Válasszon ki egy diákot!');
+                }
+                else{
+                    alert('Nyissa le az Alapadatok vagy Projektek menüpontot!');
+                }
+            }
+        });
+
+        bttn_D_torles.addEventListener('click',function(){
+            if (bttn_D_torles.disabled) return;
+            Diak_Torlese();
+        });
+
+        
+        async function M_Pro_Mentese(pro_id) {
+
+            if(!pro_id){
+                alert('Válasszon ki egy projektet!');
+                return;
+            }
+
+            const p_Nev = p_Nev_Inpt.value.trim();
+            const ujFajl = p_Fajl_Inpt.files[0];
+
+            if(p_Nev === ''){
+                alert('Adja meg a projekt nevét!');
+                return;
+            }
+
+            const kivalasztott = slct_projekt.selectedOptions[0];
+
+            if(!kivalasztott){
+                alert('Válasszon ki egy projektet!');
+                return;
+            }
+
+            const regiFajlUtvonal = kivalasztott.dataset.fajl;
+
+            Bttn_Tiltas();
+
+            let ujFajlUtvonal = null;
+            let adatbazisFrissitve = false;
+
+            try{
+
+                // Új fájl feltöltése, ha választottak
+                if(ujFajl){
+
+                    const d_ID = slct_diak.value;
+
+                    ujFajlUtvonal = `diak_${d_ID}/${Date.now()}_${ujFajl.name}`;
+
+                    const {error: feltoltesHiba} = await supabase.storage
+                        .from('projekt_fajlok')
+                        .upload(ujFajlUtvonal, ujFajl);
+
+                    if(feltoltesHiba){
+                        throw feltoltesHiba;
+                    }
+                }
+
+                // Adatbázis frissítése
+                const frissitettAdatok = {
+                    pro_nev: p_Nev
+                };
+
+                if(ujFajlUtvonal){
+                    frissitettAdatok.pro_fajl = ujFajlUtvonal;
+                }
+
+                const {error: adatbazisHiba} = await supabase
+                    .from('projekt')
+                    .update(frissitettAdatok)
+                    .eq('pro_id', pro_id)
+                    .select()
+                    .single();
+
+                if(adatbazisHiba){
+                    throw adatbazisHiba;
+                }
+
+                adatbazisFrissitve = true;
+
+                // Régi fájl törlése
+                if(ujFajlUtvonal && regiFajlUtvonal){
+
+                    const {error: regiFajlHiba} = await supabase.storage
+                        .from('projekt_fajlok')
+                        .remove([regiFajlUtvonal]);
+
+                    if(regiFajlHiba){
+                        console.error('Régi fájl törlési hiba:', regiFajlHiba);
+                        alert('A projekt frissült, de a régi fájl törlése nem sikerült!');
+                    }
+                }
+
+                // Select frissítése
+                kivalasztott.dataset.nev = p_Nev;
+
+                if(ujFajlUtvonal){
+                    kivalasztott.dataset.fajl = ujFajlUtvonal;
+                }
+
+                kivalasztott.textContent = p_Nev;
+
+                p_Fajl_Inpt.value = '';
+
+                alert('A projekt sikeresen frissítve!');
+
+            }
+            catch(error){
+
+                console.error('Projekt mentési hiba:', error);
+
+                // Csak akkor töröljük az új fájlt,
+                // ha az adatbázis még nem hivatkozik rá.
+                if(ujFajlUtvonal && !adatbazisFrissitve){
+
+                    const {error: torlesHiba} = await supabase.storage
+                        .from('projekt_fajlok')
+                        .remove([ujFajlUtvonal]);
+
+                    if(torlesHiba){
+                        console.error('Az új fájl takarítása sem sikerült:', torlesHiba);
+                    }
+                }
+
+                alert('Hiba történt a projekt mentése során: ' + error.message);
+
+            }
+            finally{
+                Bttn_Feloldas();
+            }
+        }
+
+
+        async function Uj_Pro_Mentese() {
+            const p_Nev  = p_Nev_Inpt.value.trim();
+            const fajl = p_Fajl_Inpt.files[0];
+            const d_ID = slct_diak.value;
+            if(p_Nev ==='' && !fajl){
+                alert('Adja meg a projekt nevét és a hozzátartozó fájlt!');    
+                return;
+            }
+            if(p_Nev !=='' && !fajl){
+                alert('Válasszon ki egy projektfájlt!');         
+                return;
+            }
+            if(p_Nev ==='' && fajl){                
+                alert('Adja meg a projekt nevét!');
+                return;
+            }
+            Bttn_Tiltas();
+            let fajlUtvonal = null;
+            try{
+                
+                if(!d_ID){
+                    throw new Error('Nincs kiválasztva diák!');
+                }
+                
+                fajlUtvonal = `diak_${d_ID}/${Date.now()}_${fajl.name}`;
+
+                const {data:fajlData, error:fajlError} = await supabase.storage
+                    .from('projekt_fajlok')
+                    .upload(fajlUtvonal,fajl);
+                
+                if(fajlError){
+                    throw fajlError;
+                }
+
+                const{data,error} = await supabase
+                    .from('projekt')
+                    .insert({
+                        diak_id: d_ID,
+                        pro_nev: p_Nev,
+                        pro_fajl: fajlUtvonal
+                    })
+                    .select()
+                    .single();
+
+                if(error){
+                    throw error;
+                }
+
+                ProjektAdtk_Rest();
+                const opt = document.createElement('option');
+                opt.value = data.pro_id;
+                opt.textContent = data.pro_nev;
+                opt.dataset.nev = data.pro_nev;
+                opt.dataset.fajl = data.pro_fajl;
+
+                slct_projekt.appendChild(opt);
+                slct_projekt.value = opt.value;
+                
+                p_Nev_Inpt.value = data.pro_nev;
+                bttn_P_torles.classList.add('elohiv');
+                alert('A projekt sikeresen mentve!');
+            }
+            catch (error){
+                console.error('Projekt mentési hiba: ',error);
+                if(fajlUtvonal){
+                    await supabase.storage
+                        .from('projekt_fajlok')
+                        .remove([fajlUtvonal]);
+                }
+                alert('Hiba történt a projekt mentése során: ' + error.message);
+            }
+            finally{
+                Bttn_Feloldas();
+            }
+        }
+
+        
+        bttn_P_torles.addEventListener('click',function(){
+            if(bttn_P_torles.disabled) return;
+
+            const kivalasztott = slct_projekt.selectedOptions[0];
+            
+            if(!kivalasztott || slct_projekt.value === ''){
+                alert('Válasszon ki egy projektet!');
+                return;
+            }
+
+            if(!confirm('Biztosan törölni kívánja a projektet?')){
+                return;
+            }
+
+            const p_nev = kivalasztott.dataset.nev;
+            Pro_Torles(slct_projekt.value, kivalasztott.dataset.fajl);
+            alert(`${p_nev} nevű projekt sikeresen törölve lett!`);
+        });
+
+        async function Pro_Torles(pro_id, fajlUtvonal) {
+            if(pro_id === ''){
+                alert('Válasszon ki egy projektet!');
+                return;
+            }
+
+            Bttn_Tiltas();
+            let adatbazisTorolve = false;
+
+            try{
+                const d_id = slct_diak.value;
+                
+                const {data,error} = await supabase
+                    .from('projekt')
+                    .delete()
+                    .eq('pro_id',pro_id)
+                    .select()
+                    .single();
+                
+                if(error)
+                    throw error
+
+                adatbazisTorolve = true;
+
+                if(fajlUtvonal){
+                    const {error: fajlHiba} = await supabase.storage
+                        .from('projekt_fajlok')
+                        .remove([fajlUtvonal]);
+
+                    if(fajlHiba)
+                        throw fajlHiba;
+                }
+                
+                pro_Lst_Toltes(d_id);
+                ProjektAdtk_Rest();
+                slct_projekt.value ='';                
+                form_Projekt.classList.remove('elohiv');
+            }
+            catch (error){
+                if(adatbazisTorolve)
+                    alert('Hiba történt a projektfájl törlésekor!');
+                else
+                    alert('Hiba történt a projekt törlésekor!');
+            }
+            finally{
+                Bttn_Feloldas();
+            }
+        }
+        
+        async function Diak_Torlese() {           
+
+            if(slct_diak.value ===''){
+                alert('Válasszon ki egy diákot!');
+                return;
+            }
+            if(!confirm('Bizotsan törölni kívánja a kiválasztott diákot?')){
+                return;
+            }
+
+            Bttn_Tiltas();
+            const d_ID = slct_diak.value;
+            try{
+                const {data:projektek, error: proError} = await supabase
+                    .from('projekt')
+                    .select('pro_id,pro_fajl')
+                    .eq('diak_id',d_ID);
+
+                if(proError)
+                    throw proError
+
+                const fajlUtvonalak = projektek
+                    .map(pro=>pro.pro_fajl)
+                    .filter(fajl=>fajl);
+                
+                if(fajlUtvonalak.length > 0){
+                    const {error: fajlHiba} = await supabase.storage
+                        .from('projekt_fajlok')
+                        .remove(fajlUtvonalak);
+                    
+                    if(fajlHiba)
+                        throw fajlHiba
+                }
+
+
+                const {data,error:diakHiba} = await supabase
+                    .from('diak')
+                    .delete()
+                    .eq('diak_id',d_ID)
+                    .select()
+                    .single();
+
+                if(diakHiba){
+                    throw diakHiba;
+                }
+
+                slct_diak.querySelector(`option[value="${d_ID}"]`)?.remove();
+                Reset_Diak();
+
+                alert('A kiválasztott diák sikeresen törölve lett!');
+            }
+            catch (error){
+                console.error('Hiba a diák törlésekor: ',error);
+                alert('Hiba történt a törlés során');                
+            }
+            finally{
+                Bttn_Feloldas();
+            }
+
+        };
+        
+        function Reset_Diak(){
+            slct_diak.value = '';
+            slct_projekt.innerHTML = '<option value="" selected hidden>kiválasztás</option>';
+
+            d_Nev_Inpt.value = '';
+            d_Insta_Inpt.value = '';
+
+            diak_Adatok_Div.classList.remove('elohiv');
+            bttn_D_torles.classList.remove('elohiv');
+            projektek_Div.classList.remove('elohiv');
+
+            form_Projekt.classList.remove('elohiv');
+            bttn_P_torles.classList.remove('elohiv');
+
+            p_Nev_Inpt.value = '';
+            p_Fajl_Inpt.value = '';
+
+            Alapadatok_Elrejt();
+            ProAdatok_Elrejt();
+        };
+
+        async function MeglevDiak_Mentese() {
             const d_Nev = d_Nev_Inpt.value.trim();
-            const d_Insta = d_Insta_Inpt.value.trim();
+            const d_Insta = d_Insta_Inpt.value.trim();            
 
-            bttn_Mentes.disabled = true;
-
+            if(slct_diak.value ===''){
+                alert('Válasszon ki egy diákot!');
+                return;
+            }
             if(d_Nev ===''){
                 alert('Kötelező a diák nevének a megadása!');
-                bttn_Mentes.disabled = false;
                 return;
             }
             if(d_Insta ===''){
                 alert('Kötelező a diák instagramjának a megadása!');
-                bttn_Mentes.disabled = false;
                 return;
             }
 
-            const {data,error}= await supabase
-                .from('diak')
-                .insert({
-                    diak_nev: d_Nev,
-                    diak_insta: d_Insta
-                })
-                .select()
-                .single();
+            Bttn_Tiltas();
+            const d_ID = slct_diak.value;
+            try{
+                const {data,error} =await supabase
+                    .from('diak')
+                    .update({
+                        diak_nev: d_Nev,
+                        diak_insta: d_Insta
+                    })
+                    .eq('diak_id', d_ID)
+                    .select()
+                    .single();
+                
+                if(error){
+                    throw error;
+                }
 
-            if(error){
+                const opti = slct_diak.querySelector(`option[value="${d_ID}"]`);
+                if(opti){
+                    opti.dataset.nev = d_Nev;
+                    opti.dataset.insta = d_Insta;
+                    opti.textContent = d_Nev;
+                }               
+                    
+
+                alert('A diák adatai sikeresen frissítve!');
+            }
+            catch (error){
+                console.error('Diakfrissitési hiba: ',error);
+                alert('Hiba történt a frissítés során');
+            }
+            finally{
+                Bttn_Feloldas();
+            }
+
+        }
+        
+        async function UjDiak_Mentese() {
+            const d_Nev = d_Nev_Inpt.value.trim();
+            const d_Insta = d_Insta_Inpt.value.trim();            
+
+            if(d_Nev ===''){
+                alert('Kötelező a diák nevének a megadása!');
+                return;
+            }
+            if(d_Insta ===''){
+                alert('Kötelező a diák instagramjának a megadása!');
+                return;
+            }
+            Bttn_Tiltas();
+            try{
+                const {data,error}= await supabase
+                    .from('diak')
+                    .insert({
+                        diak_nev: d_Nev,
+                        diak_insta: d_Insta
+                    })
+                    .select()
+                    .single();
+
+                if(error){
+                    throw error;
+                }
+
+                const ujOption = document.createElement('option');
+                ujOption.value = data.diak_id;
+                ujOption.dataset.nev = data.diak_nev;
+                ujOption.dataset.insta = data.diak_insta;
+                ujOption.textContent = data.diak_nev;
+                slct_diak.appendChild(ujOption);
+                slct_diak.value = data.diak_id;
+
+                alert('A diák sikeresen mentve!');
+
+                bttn_D_torles.classList.add('elohiv');
+                ProjektAdtk_Rest();
+                projektek_Div.classList.add('elohiv');
+                bttn_ujDiak.classList.remove('active');
+            }
+            catch (error){
                 alert('Hiba történt a mentés során: ' + error.message);
-                bttn_Mentes.disabled = false;
-                return;
             }
+            finally{
+                Bttn_Feloldas();
+            }
+        };
 
-            const ujOption = document.createElement('option');
-            ujOption.value = data.diak_id;
-            ujOption.textContent = data.diak_nev;
-            slct_diak.appendChild(ujOption);
-            slct_diak.value = data.diak_id;
+        async function pro_Lst_Toltes(diak_id) {
+            try{
+                const {data,error} = await supabase
+                    .from('projekt')                    
+                    .select('pro_id, pro_nev, pro_fajl')
+                    .eq('diak_id',diak_id)
+                    .order('pro_nev');
 
-            alert('A diák sikeresen mentve!');
+                if(error){
+                    throw error
+                }
 
-            bttn_D_torles.classList.add('elohiv');
-            projektek_Div.classList.add('elohiv');
-            bttn_Mentes.disabled = false;
-        });
+                slct_projekt.innerHTML = `<option value="" hidden>kiválasztás</option>`;
+                data.forEach(pro=>{
+                    const opti = document.createElement('option');
+                    opti.value = pro.pro_id;
+                    opti.dataset.nev = pro.pro_nev;
+                    opti.dataset.fajl = pro.pro_fajl;
+                    opti.textContent = pro.pro_nev
+                    slct_projekt.appendChild(opti);
+                });
+            }catch (error){                
+                alert('Hiba történt a projektek lekérése során!');
+            }
+            finally{
 
+            }
+                
+        }
+        
         async function diakLst_Toltes() {
-            const {data,error} = await supabase
-                .from('diak')
-                .select('diak_id, diak_nev, diak_insta')
-                .order('diak_nev', {ascending:true});
+            try{
+                const {data,error} = await supabase
+                    .from('diak')
+                    .select('diak_id, diak_nev, diak_insta')
+                    .order('diak_nev', {ascending:true});
 
-            if(error){
-                console.error('Diaklista lekérési hiba: ', error);
+                if(error){
+                    console.error('Diaklista lekérési hiba: ', error);
+                    alert('Nem sikerült betölteni a diákokat!');
+                    return;
+                }
+
+                slct_diak.innerHTML='<option value="" selected hidden>kiválasztás</option>';
+
+                data.forEach(diak=>{
+                    const opt = document.createElement('option');
+                    opt.value = diak.diak_id;
+                    opt.dataset.nev = diak.diak_nev;
+                    opt.dataset.insta = diak.diak_insta;
+                    opt.textContent = diak.diak_nev;
+                    slct_diak.appendChild(opt);
+                });
+            }
+            catch (error){
                 alert('Nem sikerült betölteni a diákokat!');
+            }
+        };
+    
+        async function Media_Betoltese(f_Utvonal) {
+            if(f_Utvonal === ''){
+                alert('Nem található fájl!');
                 return;
             }
 
-            slct_diak.innerHTML='<option value="" selected hidden>kiválasztás</option>';
+            try{
+                const {data,error} = await supabase.storage
+                    .from('projekt_fajlok')
+                    .createSignedUrl(f_Utvonal, 3600);
+                
+                if(error)
+                    throw error;
 
-            data.forEach(diak=>{
-                const option = document.createElement('option');
-                option.value = diak.diak_id;
-                option.textContent = diak.diak_nev;
-                slct_diak.appendChild(option);
-            });
+                const fajlUrl = data.signedUrl;
+                const ext = f_Utvonal.split('.').pop().toLowerCase();
+
+                megjelenito.innerHTML ='';
+                if(['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(ext)){
+                    const kep = document.createElement('img');
+                    kep.src = fajlUrl;
+                    megjelenito.appendChild(kep);
+                }
+                else if(['mp4', 'webm', 'ogg'].includes(ext)){
+                    const video= document.createElement('video');
+                    video.src = fajlUrl;
+                    megjelenito.appendChild(video);
+                }
+            }
+            catch (error){
+                alert('Fájl lekérési hiba.');
+                return;
+            }
+            
         };
     });
 </script>
