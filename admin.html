@@ -184,7 +184,7 @@
             display: flex;
             flex-direction: row;
             align-items: center;
-            gap: 2rem;
+            gap: 0.8rem;
         }
 
         select, option{
@@ -194,12 +194,34 @@
             background: rgb(245, 226, 245);
             cursor: pointer;
         }
-        
+        select{
+            padding: 7px 5px;
+        }
+
         .lbl_Mezo{
             display: flex;
             flex-direction: row;
             gap: 0.5rem;           
             align-items: flex-start; 
+        }
+        .lbl_Mezo_PTorles{
+            align-items: center; 
+            opacity: 1;            
+            max-height: 250px;
+            transition: opacity 1s ease-out;
+        }
+        .lbl_Mezo_PTorles.elrejt{
+            opacity: 0;            
+            max-height: 0;        
+        }
+        .lbl_Mezo_megJel{
+            opacity: 1;            
+            max-height: 250px;
+            transition: opacity 1s ease-out;
+        }
+        .lbl_Mezo_megJel.ures{
+            opacity: 0;            
+            max-height: 0;        
         }
 
         #diak_Adatok_Div{   
@@ -336,7 +358,7 @@
             padding: 0.5rem;
             border: solid 1px rgb(179, 137, 175);
         }
-
+        
         #megjelenito img, #megjelenito video{
             object-fit: cover;
             height: auto;
@@ -378,6 +400,12 @@
                 padding: 2rem 3rem;
                 gap: 3rem;    
                 
+            }
+            .valaszto_Div{
+                gap: 2rem;
+            }
+            select{
+                padding: 5px 4px;
             }         
             #bttn_D_torles{            
                 padding: 0.5rem 2rem;
@@ -457,11 +485,11 @@
                                     <label class="gradient_Text">Fájl</label>
                                     <input type="file" accept="image/*,video/*" id="p_Fajl_Inpt">
                                 </div>
-                                <div class="lbl_Mezo">
+                                <div class="lbl_Mezo lbl_Mezo_megJel">
                                     <label class="gradient_Text">Megjelenités</label>
                                     <div id="megjelenito"></div>
                                 </div>
-                                <div class="lbl_Mezo">
+                                <div class="lbl_Mezo lbl_Mezo_PTorles">
                                     <label class="gradient_Text">Projekt törlése</label>
                                     <div class="tooltip">
                                         <button type="button" id="bttn_P_torles" class="bttn">TÖRLÉS</button>
@@ -560,7 +588,9 @@
         const p_Nev_Inpt = document.getElementById('p_Nev_Inpt');
         const p_Fajl_Inpt = document.getElementById('p_Fajl_Inpt');
         const megjelenito = document.getElementById('megjelenito');
-        
+        const lbl_Mezo_megJel = document.querySelector('.lbl_Mezo_megJel');
+        const lbl_Mezo_PTorles = document.querySelector('.lbl_Mezo_PTorles');
+
         const bttn_Mentes = document.getElementById('bttn_Mentes');
         const supabase = window.supabase;
 
@@ -601,11 +631,12 @@
             bttn_D_torles.classList.remove('elohiv');
         };
         function ProjektAdtk_Rest(){
-            p_Nev_Inpt.value = '';
-
+            p_Nev_Inpt.value = '';            
+            lbl_Mezo_megJel.classList.add('ures');
             //slct_projekt.value = '';
             bttn_ujProjekt.classList.remove('active');
-            bttn_P_torles.classList.remove('elohiv');
+            lbl_Mezo_PTorles.classList.add('elrejt');
+            
         };
         // _F_  Bttn kezelesek
         function Bttn_Tiltas(){
@@ -725,9 +756,12 @@
 
         slct_projekt.addEventListener('change',function(){
             if(slct_projekt.value !== ''){
-                ProjektAdtk_Rest();
-                form_Projekt.classList.add('elohiv');
+                p_Nev_Inpt.value = '';
+                bttn_ujProjekt.classList.remove('active');
                 bttn_P_torles.classList.add('elohiv');
+                lbl_Mezo_megJel.classList.remove('ures');
+                lbl_Mezo_PTorles.classList.remove('elrejt');
+                form_Projekt.classList.add('elohiv');                
 
                 p_Nev_Inpt.value = slct_projekt.selectedOptions[0].dataset.nev;
                 const f_Utvonal = slct_projekt.selectedOptions[0].dataset.fajl;
@@ -963,7 +997,7 @@
                 slct_projekt.value = opt.value;
                 
                 p_Nev_Inpt.value = data.pro_nev;
-                bttn_P_torles.classList.add('elohiv');
+                lbl_Mezo_PTorles.classList.remove('elrejt');                
                 alert('A projekt sikeresen mentve!');
             }
             catch (error){
@@ -1122,7 +1156,7 @@
             projektek_Div.classList.remove('elohiv');
 
             form_Projekt.classList.remove('elohiv');
-            bttn_P_torles.classList.remove('elohiv');
+            lbl_Mezo_PTorles.classList.add('elrejt');
 
             p_Nev_Inpt.value = '';
             p_Fajl_Inpt.value = '';
