@@ -684,6 +684,7 @@
                 Alapadatok_Elrejt();
             }
             else{
+                
                 ProAdatok_Elrejt();
                 Alapadatok_Elohiv();
             }
@@ -694,7 +695,9 @@
             }
             else{
                 Alapadatok_Elrejt();
-                ProAdatok_Elohiv();
+                setTimeout(()=>{
+                    ProAdatok_Elohiv();
+                },700);
             }
         })
 
